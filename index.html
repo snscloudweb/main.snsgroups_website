@@ -3997,13 +3997,21 @@
 
       function getFields() {
         const inputs = Array.from(formContainer.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"])'));
-        let phone = inputs.find(function (input) {
-          const label = (input.closest('.b24-form-field') || input.parentElement).textContent.toLowerCase();
-          return input.type === 'tel' || /phone|mobile/.test(label) || /phone|mobile/.test(input.name || '');
-        });
-        let otp = inputs.find(function (input) {
-          const label = (input.closest('.b24-form-field') || input.parentElement).textContent.toLowerCase();
-          return /otp|verification|code/.test(label) || /otp|code/.test(input.name || '');
+        let phone;
+        let otp;
+
+        // Match the field-selection order used by the working /EnquiryNow/ form.
+        // In particular, a mobile-field label can contain the word "verification",
+        // so it must be classified as the phone field before checking for the OTP field.
+        inputs.forEach(function (input) {
+          const field = input.closest('.b24-form-field') || input.parentElement;
+          const label = (field ? field.textContent : '').toLowerCase();
+          const inputName = (input.name || '').toLowerCase();
+          if (!phone && (label.includes('phone') || label.includes('mobile') || input.type === 'tel' || inputName.includes('phone') || inputName.includes('mobile'))) {
+            phone = input;
+          } else if (!otp && (label.includes('otp') || inputName.includes('otp'))) {
+            otp = input;
+          }
         });
         if (!phone && inputs.length > 1) phone = inputs[1];
         if (!otp && inputs.length > 2) otp = inputs[2];
