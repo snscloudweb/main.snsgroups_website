@@ -45,7 +45,48 @@
             }
         }
     </script>
+    <script>
+        if (new URLSearchParams(window.location.search).get('embed') === 'form') {
+            document.documentElement.classList.add('embed-enquiry');
+        }
+    </script>
     <style>
+        /* The home-page popup loads this page in form-only mode. */
+        html.embed-enquiry #global-header,
+        html.embed-enquiry main ~ section,
+        html.embed-enquiry #global-footer,
+        html.embed-enquiry .fixed.right-4.bottom-24,
+        html.embed-enquiry main > .absolute,
+        html.embed-enquiry main > .relative > .grid > :first-child {
+            display: none !important;
+        }
+
+        html.embed-enquiry body {
+            min-height: 100vh;
+        }
+
+        html.embed-enquiry main {
+            display: block !important;
+            min-height: 100vh;
+            padding: 1rem !important;
+        }
+
+        html.embed-enquiry main > .relative {
+            width: 100%;
+            max-width: 34rem;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        html.embed-enquiry main > .relative > .grid {
+            display: block !important;
+        }
+
+        html.embed-enquiry main > .relative > .grid > :nth-child(2) {
+            max-width: none;
+            margin: 0;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;

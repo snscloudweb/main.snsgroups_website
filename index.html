@@ -67,9 +67,104 @@
     }
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=20261117">
+  <style>
+    /* Show the admissions form immediately when the home page first opens. */
+    .enquiry-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, .55);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    .enquiry-popup.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .enquiry-popup__card {
+      position: relative;
+      width: min(92%, 26.875rem);
+      max-height: 90vh;
+      overflow: auto;
+      padding: 2.5rem 2rem 2rem;
+      border-radius: 1.125rem;
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+      transform: translateY(30px) scale(.96);
+      transition: transform .35s ease;
+    }
+
+    .enquiry-popup.is-open .enquiry-popup__card {
+      transform: translateY(0) scale(1);
+    }
+
+    .enquiry-popup__close {
+      position: absolute;
+      top: .875rem;
+      right: 1rem;
+      z-index: 1;
+      width: 2rem;
+      height: 2rem;
+      border: 0;
+      border-radius: 50%;
+      background: #f2f2f2;
+      color: #333;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .enquiry-popup__close:hover { background: #e0e0e0; }
+    .enquiry-popup__form {
+      display: block;
+      width: 100%;
+      min-height: 12.5rem;
+      padding: 0;
+    }
+
+    .otp-action-wrapper { width: 100%; margin: .5rem 0 .25rem; }
+    .btn-wa-action {
+      display: flex; align-items: center; justify-content: center; width: 100%; height: 42px;
+      border: 0; border-radius: 6px; cursor: pointer; font: 600 13.5px Inter, sans-serif;
+    }
+    .btn-wa-send { color: #fff; background: linear-gradient(135deg, #25d366, #1da851); }
+    .btn-wa-verify { color: #fff; background: #1a1200; }
+    .btn-wa-action:disabled { cursor: not-allowed; opacity: .65; }
+    .btn-wa-verify.is-verified { background: #16a34a; }
+    .wa-status { display: none; margin-top: .5rem; padding: .5rem .75rem; border-radius: 6px; font-size: 12px; line-height: 1.4; }
+    .wa-status.is-visible { display: block; }
+    .wa-status.is-error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; }
+    .wa-status.is-success { color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .wa-status.is-info { color: #b45309; background: #fffbeb; border: 1px solid #fde68a; }
+  </style>
 </head>
 
 <body>
+
+  <!-- Admissions enquiry: displayed on the user's first view of the home page. -->
+  <section id="enquiryPopup" class="enquiry-popup" role="dialog" aria-modal="true" aria-label="Admissions enquiry form">
+    <div class="enquiry-popup__card">
+      <button id="closeEnquiryPopup" class="enquiry-popup__close" type="button" aria-label="Close enquiry form">&times;</button>
+      <!-- Original Bitrix24 CRM form (form 52), shown as soon as the home page opens. -->
+      <div class="enquiry-popup__form b24-form-container" id="homepage-enquiry-form">
+        <script data-b24-form="inline/52/2qc8ap" data-b24-form-telemetry-sign="v1:52:site.22160056541325f6e0af17a70b2cc0b2e5b8c805267af8683b364a9594359040" data-skip-moving="true">
+          (function (w, d, u) {
+            var s = d.createElement('script'); s.async = true; s.src = u + '?' + (Date.now() / 180000 | 0);
+            var h = d.getElementsByTagName('script')[0]; h.parentNode.insertBefore(s, h);
+          })(window, document, 'https://cdn.bitrix24.in/b11752903/crm/form/loader_52.js');
+        </script>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= DESKTOP VIEW (screens >= 1024px) ================= -->
   <div id="desktop-view">
@@ -3867,6 +3962,169 @@
 
 
   <script src="/assets/site.js?v=20261117"></script>
+  <script>
+    (function () {
+      const popup = document.getElementById('enquiryPopup');
+      const closeButton = document.getElementById('closeEnquiryPopup');
+      if (!popup || !closeButton) return;
+
+      function closeEnquiryPopup() {
+        popup.classList.remove('is-open');
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        window.setTimeout(function () {
+          popup.classList.add('is-open');
+        }, 800);
+      });
+
+      closeButton.addEventListener('click', closeEnquiryPopup);
+      popup.addEventListener('click', function (event) {
+        if (event.target === popup) closeEnquiryPopup();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && popup.classList.contains('is-open')) closeEnquiryPopup();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const formContainer = document.getElementById('homepage-enquiry-form');
+      if (!formContainer) return;
+
+      let otpVerified = false;
+      let countdown;
+
+      function getFields() {
+        const inputs = Array.from(formContainer.querySelectorAll('input:not([type="hidden"]):not([type="submit"]):not([type="button"])'));
+        let phone = inputs.find(function (input) {
+          const label = (input.closest('.b24-form-field') || input.parentElement).textContent.toLowerCase();
+          return input.type === 'tel' || /phone|mobile/.test(label) || /phone|mobile/.test(input.name || '');
+        });
+        let otp = inputs.find(function (input) {
+          const label = (input.closest('.b24-form-field') || input.parentElement).textContent.toLowerCase();
+          return /otp|verification|code/.test(label) || /otp|code/.test(input.name || '');
+        });
+        if (!phone && inputs.length > 1) phone = inputs[1];
+        if (!otp && inputs.length > 2) otp = inputs[2];
+        return { phone: phone, otp: otp };
+      }
+
+      function phoneNumber(phone) {
+        const digits = (phone && phone.value || '').replace(/\D/g, '');
+        return digits.length >= 10 ? digits.slice(-10) : '';
+      }
+
+      function setStatus(element, message, type) {
+        element.textContent = message;
+        element.className = 'wa-status is-visible is-' + type;
+      }
+
+      function attachOtpControls() {
+        if (document.getElementById('waSendOtpWrapper')) return;
+        const fields = getFields();
+        if (!fields.phone) return;
+
+        const phoneField = fields.phone.closest('.b24-form-field') || fields.phone.parentElement;
+        const sendWrapper = document.createElement('div');
+        sendWrapper.id = 'waSendOtpWrapper';
+        sendWrapper.className = 'otp-action-wrapper';
+        sendWrapper.innerHTML = '<button type="button" class="btn-wa-action btn-wa-send">Get OTP on WhatsApp</button><div class="wa-status"></div>';
+        phoneField.appendChild(sendWrapper);
+
+        const sendButton = sendWrapper.querySelector('button');
+        const sendStatus = sendWrapper.querySelector('.wa-status');
+        let verifyWrapper;
+
+        sendButton.addEventListener('click', async function () {
+          const currentFields = getFields();
+          const number = phoneNumber(currentFields.phone);
+          if (!number) {
+            setStatus(sendStatus, 'Please enter a valid 10-digit mobile number.', 'error');
+            currentFields.phone.focus();
+            return;
+          }
+          if (!currentFields.otp) {
+            setStatus(sendStatus, 'The OTP field is not available in this Bitrix form.', 'error');
+            return;
+          }
+
+          sendButton.disabled = true;
+          setStatus(sendStatus, 'Sending OTP to WhatsApp (+91 ' + number + ')…', 'info');
+          try {
+            const response = await fetch('/api/send-otp.php', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: number })
+            });
+            const result = await response.json();
+            if (!result.success) throw new Error(result.message || 'Unable to send the OTP.');
+
+            setStatus(sendStatus, 'OTP sent to +91 ' + number + '. Enter it below.', 'success');
+            if (!verifyWrapper) {
+              const otpField = currentFields.otp.closest('.b24-form-field') || currentFields.otp.parentElement;
+              verifyWrapper = document.createElement('div');
+              verifyWrapper.className = 'otp-action-wrapper';
+              verifyWrapper.innerHTML = '<button type="button" class="btn-wa-action btn-wa-verify">Verify OTP</button><div class="wa-status"></div>';
+              otpField.appendChild(verifyWrapper);
+              bindVerifyButton(verifyWrapper, currentFields.phone, currentFields.otp);
+            }
+            verifyWrapper.hidden = false;
+            currentFields.otp.focus();
+            startCountdown(sendButton);
+          } catch (error) {
+            sendButton.disabled = false;
+            setStatus(sendStatus, error.message || 'Could not send the OTP.', 'error');
+          }
+        });
+      }
+
+      function bindVerifyButton(wrapper, phone, otp) {
+        const button = wrapper.querySelector('button');
+        const status = wrapper.querySelector('.wa-status');
+        button.addEventListener('click', async function () {
+          const number = phoneNumber(phone);
+          if (!otp.value.trim()) { setStatus(status, 'Enter the OTP received on WhatsApp.', 'error'); otp.focus(); return; }
+          button.disabled = true;
+          setStatus(status, 'Verifying OTP…', 'info');
+          try {
+            const response = await fetch('/api/verify-otp.php', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: number, otp: otp.value.trim() })
+            });
+            const result = await response.json();
+            if (!result.success) throw new Error(result.message || 'OTP verification failed.');
+            otpVerified = true;
+            phone.readOnly = true; otp.readOnly = true;
+            button.textContent = '✓ Verified'; button.classList.add('is-verified');
+            setStatus(status, 'Mobile number verified.', 'success');
+          } catch (error) {
+            button.disabled = false;
+            setStatus(status, error.message || 'OTP verification failed.', 'error');
+          }
+        });
+      }
+
+      function startCountdown(button) {
+        let seconds = 45;
+        clearInterval(countdown);
+        countdown = setInterval(function () {
+          seconds -= 1;
+          if (seconds <= 0) { clearInterval(countdown); button.disabled = false; button.textContent = 'Resend OTP on WhatsApp'; return; }
+          button.textContent = 'Resend OTP in ' + seconds + 's';
+        }, 1000);
+      }
+
+      formContainer.addEventListener('click', function (event) {
+        const submit = event.target.closest('button[type="submit"], .b24-form-btn');
+        if (submit && !otpVerified) {
+          event.preventDefault(); event.stopPropagation();
+          alert('Please verify your mobile number with the WhatsApp OTP before submitting.');
+        }
+      }, true);
+
+      const observer = new MutationObserver(attachOtpControls);
+      observer.observe(formContainer, { childList: true, subtree: true });
+      attachOtpControls();
+    })();
+  </script>
 </body>
 
 </html>
