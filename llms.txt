@@ -17,7 +17,7 @@ SNS Institutions is the education arm of SNS Groups (https://www.snsgroups.com/)
 - Admissions helpline: +91 90036 55855. WhatsApp: +91 95664 23456. Email: info@snsgroups.com
 
 ## Institutions
-- [SNS Academy](https://snsacademy.org/): CBSE school, Pre-KG to Grade XII.
+- [SNS CBSE School](https://snsacademy.org/): CBSE school, Pre-KG to Grade XII.
 - [SNS College of Technology](https://snsct.org/): autonomous engineering college, Anna University, NAAC A++, TNEA code 2726.
 - [Dr. SNS Rajalakshmi College of Arts and Science](https://drsnsrcas.ac.in/): autonomous, Bharathiar University.
 - [SNS College of Pharmacy and Health Sciences](https://snscphs.org/): The Tamil Nadu Dr. M.G.R. Medical University.
@@ -32,7 +32,7 @@ SNS Institutions is the education arm of SNS Groups (https://www.snsgroups.com/)
 - Arts and science (Dr. SNSRCAS): BCA; B.Sc. Computer Science (Full Stack Web Development), AI & Data Science, Data Analytics, Data Science & Visualization, DevOps & Cloud, Cyber Security, Information Technology, Costume Design & Fashion, Psychology; B.Com (General, Professional Accounting, CA, IT, Digital Marketing & Data Mining); BBA, BBA (CA). MBA, MCA, M.Sc. Computer Science, M.Sc. Mathematics, M.Com, M.Com (CA), M.A. English. Ph.D. in CS, Commerce, IT, Management, Tamil, English, Library Science.
 - Health sciences: B.Pharm, D.Pharm, M.Pharm (Pharmaceutics), Pharm.D; B.Sc. Nursing; BPT; B.Sc. Operation Theatre & Anaesthesia Technology, Cardio Pulmonary Perfusion Care, Cardiac Technology, Physician Assistant, Radiography & Imaging Technology, Dialysis Technology, Optometry.
 - Education: B.Ed in Tamil, English, Mathematics, History, Economics, Commerce, Biological Sciences, Computer Science, Social Science, Physical Science.
-- K-12: SNS Academy (CBSE), Pre-KG to Grade XII.
+- K-12: SNS CBSE School, Pre-KG to Grade XII.
 
 ## Admissions
 - Engineering (SNS College of Technology): TNEA counselling, code 2726.
