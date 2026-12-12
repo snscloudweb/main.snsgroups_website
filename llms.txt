@@ -1,6 +1,6 @@
 # SNS Institutions
 
-> SNS Institutions is a group of nine educational institutions in Coimbatore, Tamil Nadu, India, run by Sri SNS Charitable Trust since 1997. It offers kindergarten to PhD across engineering, arts and science, management, pharmacy, nursing, physiotherapy, allied health sciences and teacher education, using a Design Thinking and AI-based learning model.
+> SNS Institutions is a group of ten educational institutions in Coimbatore, Tamil Nadu, India, run by Sri SNS Charitable Trust since 1997. It offers kindergarten to PhD across engineering, arts and science, management, pharmacy, nursing, physiotherapy, allied health sciences and teacher education, using a Design Thinking and AI-based learning model.
 
 SNS Institutions is the education arm of SNS Groups (https://www.snsgroups.com/).
 
@@ -8,7 +8,7 @@ SNS Institutions is the education arm of SNS Groups (https://www.snsgroups.com/)
 - Founded: 1997, by Sri SNS Charitable Trust.
 - Leadership: Dr. S.N. Subbramanian (Founder Chairman), Dr. S. Rajalakshmi (Chairman / Correspondent), Nalin SNS (Technical Director).
 - Location: Saravanampatti area, Coimbatore, Tamil Nadu, along Thudiyalur - Saravanampatti Road and Sathy Main Road (NH-209).
-- Scale: 9 institutions, 16,000+ students, 40,000+ alumni.
+- Scale: 10 institutions, 16,000+ students, 40,000+ alumni.
 - Placements across SNS Institutions: 3,350+ students placed, 555+ recruiters, highest package ₹53 LPA.
 - Placements at SNS College of Technology, 2025 season: 96% placement rate, median package ₹7.8 LPA, 1,438+ students placed. Source: https://iipc.snsgroups.com/
 - Research across the group: 825+ patents filed, 3,100+ research papers, 150+ startups incubated, ₹27 Cr+ in funded projects, 600+ industry MoUs.
