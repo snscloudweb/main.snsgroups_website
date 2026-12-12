@@ -69,11 +69,13 @@
   <url>
     <loc>https://main.snsgroups.com/Complaince/Nursing/GRIEVANCE%20REDRESSAL%20COMMITTEE.pdf</loc>
   </url>
-  <url><loc>https://main.snsgroups.com/transport-hostel/</loc></url>
-  <url><loc>https://main.snsgroups.com/clubs-sports/</loc></url>
-  <url><loc>https://main.snsgroups.com/gallery/</loc></url>
-  <url><loc>https://main.snsgroups.com/placement-internships/</loc></url>
-  <url><loc>https://main.snsgroups.com/EnquiryNow/</loc>
+    <url><loc>https://main.snsgroups.com/transport-hostel/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://main.snsgroups.com/clubs-sports/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://main.snsgroups.com/gallery/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://main.snsgroups.com/placement-internships/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://main.snsgroups.com/EnquiryNow/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://main.snsgroups.com/about/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://main.snsgroups.com/contact/</loc><lastmod>2026-12-12</lastmod></url>
 </url>
 <url>
 <loc>https://main.snsgroups.com/about/</loc>
