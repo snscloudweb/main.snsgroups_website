@@ -10,14 +10,14 @@ SNS Institutions is the education arm of SNS Groups (https://www.snsgroups.com/)
 - Location: Saravanampatti area, Coimbatore, Tamil Nadu, along Thudiyalur - Saravanampatti Road and Sathy Main Road (NH-209).
 - Scale: 10 institutions, 16,000+ students, 40,000+ alumni.
 - Placements across SNS Institutions: 3,350+ students placed, 555+ recruiters, highest package ₹53 LPA.
-- Placements at SNS College of Technology, 2025 season: 96% placement rate, median package ₹7.8 LPA, 1,438+ students placed. Source: https://iipc.snsgroups.com/
+- Placements at SNS College of Technology, 2025 season: 86% placement rate, median package ₹7.8 LPA, 1,438+ students placed. Source: https://iipc.snsgroups.com/
 - Research across the group: 825+ patents filed, 3,100+ research papers, 150+ startups incubated, ₹27 Cr+ in funded projects, 600+ industry MoUs.
 - Professional certifications completed by students: 10,807+.
 - Frameworks: 3P Culture (Purpose, Process, People) and 3C Competency Circle (Attitude, Technical Skill, Logical and Business Skill).
 - Admissions helpline: +91 90036 55855. WhatsApp: +91 95664 23456. Email: info@snsgroups.com
 
 ## Institutions
-- [SNS CBSE School](https://snsacademy.org/): CBSE school, Pre-KG to Grade XII.
+- [SNS CBSE School](https://snsacademy.org/) (formerly SNS Academy): CBSE school, Nursery (Pre-KG) to Grade XII, CBSE affiliation 1930610.
 - [SNS College of Technology](https://snsct.org/): autonomous engineering college, Anna University, NAAC A++, TNEA code 2726.
 - [Dr. SNS Rajalakshmi College of Arts and Science](https://drsnsrcas.ac.in/): autonomous, Bharathiar University.
 - [SNS College of Pharmacy and Health Sciences](https://snscphs.org/): The Tamil Nadu Dr. M.G.R. Medical University.
@@ -33,7 +33,7 @@ SNS Institutions is the education arm of SNS Groups (https://www.snsgroups.com/)
 - Arts and science (Dr. SNSRCAS): BCA; B.Sc. Computer Science (Full Stack Web Development), AI & Data Science, Data Analytics, Data Science & Visualization, DevOps & Cloud, Cyber Security, Information Technology, Costume Design & Fashion, Psychology; B.Com (General, Professional Accounting, CA, IT, Digital Marketing & Data Mining); BBA, BBA (CA). MBA, MCA, M.Sc. Computer Science, M.Sc. Mathematics, M.Com, M.Com (CA), M.A. English. Ph.D. in CS, Commerce, IT, Management, Tamil, English, Library Science.
 - Health sciences: B.Pharm, D.Pharm, M.Pharm (Pharmaceutics), Pharm.D; B.Sc. Nursing; BPT; B.Sc. Operation Theatre & Anaesthesia Technology, Cardio Pulmonary Perfusion Care, Cardiac Technology, Physician Assistant, Radiography & Imaging Technology, Dialysis Technology, Optometry.
 - Education: B.Ed in Tamil, English, Mathematics, History, Economics, Commerce, Biological Sciences, Computer Science, Social Science, Physical Science.
-- K-12: SNS CBSE School, Pre-KG to Grade XII.
+- K-12: SNS CBSE School (formerly SNS Academy), Nursery (Pre-KG) to Grade XII.
 
 ## Admissions
 - Engineering (SNS College of Technology): TNEA counselling, code 2726.
