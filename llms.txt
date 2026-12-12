@@ -26,6 +26,7 @@ SNS Institutions is the education arm of SNS Groups (https://www.snsgroups.com/)
 - [SNS College of Allied Health Science](https://snscahs.org/): The Tamil Nadu Dr. M.G.R. Medical University, code A0701.
 - [SNS B-SPINE](https://snsbschool.in/): autonomous experiential business school.
 - [Dr. SNS College of Education](https://drsnsce.edu.in/): B.Ed programmes.
+- [SNS College of Engineering](https://snsce.ac.in/): ⟦CONFIRM: autonomous engineering college, Anna University, AICTE, TNEA code 2734⟧.
 
 ## Programmes (K-12 to PhD)
 - Engineering and technology (SNS College of Technology): B.E./B.Tech in AI & Data Science, AI & Machine Learning, Data Science, Computer Science and Engineering, CS and Design, CS and Technology, CSE (IoT & Cyber Security incl. Blockchain), Information Technology, Mechanical, Mechanical & Mechatronics (Additive Manufacturing), Mechatronics, Civil, EEE, ECE, Aerospace, Bio-Medical, Food Technology. MBA, MBA in Business Analytics, MCA. Ph.D. in Civil, CSE, ECE, EEE, Mechanical.
@@ -36,6 +37,7 @@ SNS Institutions is the education arm of SNS Groups (https://www.snsgroups.com/)
 
 ## Admissions
 - Engineering (SNS College of Technology): TNEA counselling, code 2726.
+- Engineering (SNS College of Engineering): TNEA counselling, code 2734.
 - SNS B-SPINE: TANCET, CAT or MAT scores.
 - Health sciences: state counselling.
 - Management quota available. Helpline +91 90036 55855.
