@@ -23,6 +23,9 @@ RedirectMatch 404 ^/(\.vscode|__pycache__|\.rule1|_public_html|mains\.snsgroups)
 # Enable rewrite engine
 RewriteEngine On
 
+# Old homepage copies -> homepage
+RewriteRule ^(desktop|mobile)(/.*)?$ https://main.snsgroups.com/ [R=301,L]
+
 # Serve the llms.txt summary to AI agents that ask for Markdown
 RewriteCond %{HTTP_ACCEPT} text/markdown
 RewriteRule ^$ /llms.txt [T=text/markdown,L]
@@ -60,6 +63,16 @@ RewriteRule ^Sprinto-intern/?$     - [G,L]
   <FilesMatch "^site\.(css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+</IfModule>
+# ==========================================
+# SECURITY HEADERS
+# ==========================================
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
 # ==========================================
